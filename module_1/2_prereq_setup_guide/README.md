@@ -98,7 +98,7 @@ npm --version
 
 ---
 
-## 4. Claude Code
+## 4. Claude Code (or any AI coding assistant!)
 
 **NPM Install (Recommended if you have Node.js 18+):**
 
@@ -207,13 +207,13 @@ git --version        # Should show version number
 
 ✅ **All commands show version numbers? You're ready to start!**
 
-❌ **Getting "command not found"?** Restart your terminal and try again. If the issue persists, revisit the installation steps for that specific tool.
+❌ **Getting "command not found"?** Restart your terminal and try again. Otherwise ask your AI coding assistant for help. Usually the one thing missing is updating your PATH environment variable.
 
 ---
 
 ## Alternative AI Coding Assistants
 
-This course teaches frameworks that work with **any** AI coding assistant:
+This course teaches frameworks that work with **any** AI coding assistant, examples:
 
 - **Cursor**: https://cursor.sh/
 - **GitHub Copilot**: https://github.com/features/copilot
