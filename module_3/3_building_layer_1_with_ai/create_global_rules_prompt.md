@@ -88,7 +88,7 @@ Create a `CLAUDE.md` file (or similar global rules file) following this structur
    - Any specific technology preferences or requirements?
    - What scale/complexity? (simple, medium, enterprise)
 2. **After I answer, research best practices:**
-   - Search for 2024-2025 best practices for the chosen tech stack
+   - Search for 2025 best practices for the chosen tech stack
    - Look up recommended project structures
    - Find modern conventions and tooling recommendations
 3. **Create global rules based on research and best practices**
