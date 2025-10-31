@@ -39,6 +39,7 @@ Understand and internalize:
 6. **Template Structure** - The exact format to follow
 
 Pay special attention to:
+
 - "Use this when" (affirmative guidance for tool selection)
 - "Do NOT use" (negative guidance to prevent tool confusion)
 - Performance Notes (token costs, execution time, limits)
@@ -49,19 +50,20 @@ Pay special attention to:
 Provide a concise summary with:
 
 ### Key Principles (5 bullets max)
+
 - [What are the core principles you understood?]
 
-### Required Elements
-- [List the 7 required elements in order]
-
 ### Critical Distinctions
+
 - [What makes agent tool docstrings different from standard docstrings?]
 - [Why does "Do NOT use" matter?]
 
 ### Template Internalized
+
 - [Confirm you understand the structure you'll follow]
 
 ### Ready to Apply
+
 - [One sentence confirming you're ready to write agent-optimized tool docstrings]
 
 Keep it scannable - I want to verify understanding in 30 seconds.
@@ -74,30 +76,36 @@ Keep it scannable - I want to verify understanding in 30 seconds.
 **For Exercise 1 (Context Loading for Humans):**
 
 ✅ **Clear context setting**
+
 - Agent knows WHY it's loading this information
 - Establishes the upcoming work context
 
 ✅ **Specific reading instruction**
+
 - Uses `@` file reference to load content
 - One clear file to read
 
 ✅ **Focused processing**
+
 - 6 specific things to understand
 - Prioritizes most important elements
 - Highlights critical sections
 
 ✅ **Human-optimized output**
+
 - Scannable structure (headers + bullets)
 - Concise summaries (not full regurgitation)
 - Quick verification points
 - 30-second scan target
 
 ✅ **Verification built-in**
+
 - "List the 7 elements" - checks comprehension
 - "Critical distinctions" - checks understanding
 - "Ready to apply" - confirms readiness
 
 **What makes it work for humans:**
+
 - Bullet points for scanning
 - Headers for structure
 - Concise not verbose
