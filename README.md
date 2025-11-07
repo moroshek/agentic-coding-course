@@ -18,7 +18,11 @@ This repository includes everything you need to master agentic coding:
 - **Diagrams** - Visual explanations of mental models, workflows, and systems
 - **Templates** - Ready-to-use slash commands, prompts, remote coding agent setups, etc.
 - **Instructions** - Step-by-step guides for building your own AI coding systems
-- **The Main Build** - An Obsidian Second Brain Assistant (built with Pydantic AI + Supabase) that we'll develop throughout the course
+- **.agents/** - Reference implementation of all commands and context we build together throughout the course. Use these as inspiration to create your own AI coding system tailored to your needs
+
+### What's NOT In This Repository
+
+- **The Main Build (Obsidian AI Agent)** - this has its own [dedicated repository here](https://github.com/dynamous-community/obsidian-ai-agent).
 
 ### Course Structure
 
