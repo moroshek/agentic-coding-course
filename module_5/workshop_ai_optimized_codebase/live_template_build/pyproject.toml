@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "structlog>=25.5.0",
+]
 
 [tool.ruff]
 # AI-optimized configuration for self-correction
@@ -145,6 +147,11 @@ strict_concatenate = true
 # Cache for faster subsequent runs
 incremental = true
 cache_dir = ".mypy_cache"
+
+# Third-party library configuration
+[[tool.mypy.overrides]]
+module = "structlog.*"
+ignore_missing_imports = true
 
 [tool.pyright]
 # AI-optimized Pyright configuration for comprehensive type checking
@@ -291,6 +298,8 @@ omit = [
     "**/.*",
     "**/.venv/*",
     "**/venv/*",
+    "main.py",  # Example file not part of core functionality
+    "app/main.py",  # Example file demonstrating logging usage
 ]
 branch = true
 
