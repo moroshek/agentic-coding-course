@@ -45,3 +45,9 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+
+# Environment variables (secrets)
+.env
+
+# Alembic
+alembic/versions/__pycache__/

@@ -42,12 +42,12 @@ class TestRequestIDContext:
         assert get_request_id() == result
 
     def test_get_request_id_initially(self) -> None:
-        """Test getting request ID returns None initially in a fresh context."""
+        """Test getting request ID returns empty string initially in a fresh context."""
         # Note: In practice, context may have values from previous tests
         # This test documents the behavior rather than enforcing isolation
         result = get_request_id()
-        # Context variables persist across tests, so we just check it returns something
-        assert result is not None or result is None  # Either state is valid
+        # get_request_id() always returns a string (empty if not set)
+        assert isinstance(result, str)
 
     def test_request_id_isolation_between_calls(self) -> None:
         """Test that request IDs don't leak between calls."""

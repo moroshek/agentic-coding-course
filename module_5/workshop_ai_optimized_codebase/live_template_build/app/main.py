@@ -1,236 +1,101 @@
 """
-Example application demonstrating structured logging.
+FastAPI application with vertical slice architecture.
 
-Uses hybrid dotted namespace pattern for AI-optimized observability.
+Main application entry point with lifespan events for startup/shutdown.
 """
 
-from app.core.logging import get_logger, set_request_id, setup_logging
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.core.config import get_settings
+from app.core.database import engine
+from app.core.exceptions import setup_exception_handlers
+from app.core.health import router as health_router
+from app.core.logging import get_logger, setup_logging
+from app.core.middleware import setup_middleware
 
 
-def simulate_user_registration(email: str) -> dict[str, str]:
+settings = get_settings()
+logger = get_logger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """
-    Simulate user registration process with structured logging.
+    Application lifespan context manager.
+
+    Handles startup and shutdown events:
+    - Startup: Initialize logging and database connection
+    - Shutdown: Clean up resources (dispose database engine)
 
     Args:
-        email: User email address
+        app: FastAPI application instance
 
-    Returns:
-        User data dictionary
-
-    Example:
-        >>> user = simulate_user_registration("user@example.com")
-        >>> user["email"]
-        'user@example.com'
+    Yields:
+        None during application runtime
     """
-    logger = get_logger(__name__)
-
-    # Log registration start
-    logger.info(
-        "user.registration_started",
-        email=email,
-        source="api",
-    )
-
-    # Simulate validation
-    if "@" not in email:
-        logger.warning(
-            "user.registration_rejected",
-            email=email,
-            reason="invalid_email_format",
-        )
-        raise ValueError("Invalid email format")
-
-    logger.info(
-        "user.registration_validated",
-        email=email,
-    )
-
-    # Simulate user creation
-    user_id = "12345"
-    user_data = {
-        "id": user_id,
-        "email": email,
-        "status": "active",
-    }
-
-    # Log successful completion
-    logger.info(
-        "user.registration_completed",
-        user_id=user_id,
-        email=email,
-    )
-
-    return user_data
-
-
-def simulate_database_operation() -> bool:
-    """
-    Simulate database connection and query with structured logging.
-
-    Returns:
-        True if operation successful
-
-    Example:
-        >>> result = simulate_database_operation()
-        >>> result
-        True
-    """
-    logger = get_logger(__name__)
-
-    # Log connection initialization
-    logger.info(
-        "database.connection_initialized",
-        host="localhost",
-        port=5432,
-        database="app_db",
-    )
-
-    # Simulate query
-    logger.info(
-        "database.query_started",
-        query="SELECT * FROM users",
-        params={},
-    )
-
-    try:
-        # Simulate successful query
-        result_count = 10
-        logger.info(
-            "database.query_completed",
-            query="SELECT * FROM users",
-            result_count=result_count,
-            duration_ms=45.2,
-        )
-        return True
-    except Exception as exc:
-        # Log failure with exception info
-        logger.error(
-            "database.query_failed",
-            query="SELECT * FROM users",
-            exc_info=exc,
-        )
-        return False
-
-
-def simulate_api_request(endpoint: str) -> dict[str, str]:
-    """
-    Simulate API request handling with request ID correlation.
-
-    Args:
-        endpoint: API endpoint path
-
-    Returns:
-        Response dictionary
-
-    Example:
-        >>> response = simulate_api_request("/api/users")
-        >>> "request_id" in response
-        True
-    """
-    logger = get_logger(__name__)
-
-    # Set request ID for correlation
-    request_id = set_request_id()
-
-    # Log request start
-    logger.info(
-        "request.started",
-        method="GET",
-        path=endpoint,
-        client_ip="192.168.1.100",
-    )
-
-    # Simulate request processing
-    logger.info(
-        "request.processing",
-        endpoint=endpoint,
-    )
-
-    # Log request completion
-    logger.info(
-        "request.completed",
-        method="GET",
-        path=endpoint,
-        status_code=200,
-        duration_ms=123.4,
-    )
-
-    return {
-        "request_id": request_id,
-        "status": "success",
-        "data": "Sample response",
-    }
-
-
-def main() -> None:
-    """
-    Main entry point demonstrating structured logging patterns.
-
-    Demonstrates:
-        - Hybrid dotted namespace pattern
-        - Request ID correlation
-        - Exception handling with exc_info
-        - Multiple domain components (user, database, request)
-    """
-    # Initialize logging
-    setup_logging(log_level="INFO")
-    logger = get_logger(__name__)
+    # Startup: Initialize logging
+    setup_logging(log_level=settings.log_level)
 
     logger.info(
         "application.startup",
-        environment="development",
-        version="0.1.0",
+        app_name=settings.app_name,
+        version=settings.version,
+        environment=settings.environment,
     )
 
-    print("\n=== Structured Logging Examples ===\n")
+    # Initialize database connection
+    logger.info("database.connection.initialized")
 
-    # Example 1: User registration flow
-    print("1. User Registration Flow:")
-    try:
-        user = simulate_user_registration("alice@example.com")
-        print(f"   ✓ User registered: {user['email']}")
-    except ValueError as e:
-        print(f"   ✗ Registration failed: {e}")
+    yield
 
-    print()
+    # Shutdown: Dispose database engine
+    await engine.dispose()
+    logger.info("database.connection.closed")
+    logger.info("application.shutdown")
 
-    # Example 2: Invalid email
-    print("2. Invalid Email Handling:")
-    try:
-        _ = simulate_user_registration("invalid-email")
-    except ValueError:
-        print("   ✓ Invalid email rejected as expected")
 
-    print()
+# Create FastAPI application
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.version,
+    lifespan=lifespan,
+)
 
-    # Example 3: Database operations
-    print("3. Database Operations:")
-    success = simulate_database_operation()
-    status = "succeeded" if success else "failed"
-    icon = "✓" if success else "✗"
-    print(f"   {icon} Database operation {status}")
+# Setup middleware (CORS, request logging)
+setup_middleware(app)
 
-    print()
+# Setup exception handlers
+setup_exception_handlers(app)
 
-    # Example 4: API request with correlation
-    print("4. API Request with Request ID:")
-    response = simulate_api_request("/api/users")
-    print(f"   ✓ Request completed: {response['request_id']}")
+# Include routers
+app.include_router(health_router)
 
-    print()
 
-    logger.info(
-        "application.shutdown",
-    )
+@app.get("/")
+def root() -> dict[str, str]:
+    """
+    Root endpoint providing API information.
 
-    print("\n=== Check logs above for JSON output ===")
-    print("All logs include:")
-    print("  - event: hybrid dotted namespace (domain.component.action_state)")
-    print("  - timestamp: ISO format")
-    print("  - request_id: correlation across operations")
-    print("  - level: log level")
-    print("  - Additional context: email, user_id, duration, etc.")
+    Returns:
+        Dictionary with welcome message, version, and docs link
+    """
+    return {
+        "message": "Obsidian Agent Project",
+        "version": settings.version,
+        "docs": "/docs",
+    }
 
 
 if __name__ == "__main__":
-    main()
+    import uvicorn
+
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=8123,
+        reload=True,
+        log_level=settings.log_level.lower(),
+    )

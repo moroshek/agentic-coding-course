@@ -16,7 +16,7 @@ States: _started, _completed, _failed, _validated, _rejected
 import contextvars
 import logging
 import sys
-from typing import Any
+from typing import Any, cast
 import uuid
 
 import structlog
@@ -44,14 +44,14 @@ def set_request_id(request_id: str | None = None) -> str:
     return request_id
 
 
-def get_request_id() -> str | None:
+def get_request_id() -> str:
     """
     Get current request ID from context.
 
     Returns:
-        Current request ID or None if not set
+        Current request ID (empty string if not set)
     """
-    return request_id_var.get()
+    return cast(str, request_id_var.get(""))
 
 
 def add_request_id(

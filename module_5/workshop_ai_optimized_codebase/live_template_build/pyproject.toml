@@ -1,11 +1,18 @@
 [project]
-name = "live-template-build"
+name = "vsa-fastapi-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI + PostgreSQL starter with vertical slice architecture, optimized for AI coding"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.17.1",
+    "asyncpg>=0.30.0",
+    "fastapi>=0.121.2",
+    "pydantic-settings>=2.12.0",
+    "python-dotenv>=1.2.1",
+    "sqlalchemy[asyncio]>=2.0.44",
     "structlog>=25.5.0",
+    "uvicorn[standard]>=0.38.0",
 ]
 
 [tool.ruff]
@@ -79,6 +86,7 @@ docstring-code-format = true
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "mypy>=1.18.2",
     "pyright>=1.1.407",
     "pytest>=9.0.1",
@@ -91,6 +99,7 @@ dev = [
 force-single-line = false
 force-sort-within-sections = true
 lines-after-imports = 2
+known-first-party = ["app"]
 
 [tool.mypy]
 # AI-optimized MyPy configuration for comprehensive type checking
@@ -260,7 +269,7 @@ stubPath = "typings"
 # AI-optimized pytest configuration
 
 # Test discovery
-testpaths = ["tests"]
+testpaths = ["tests", "app"]
 python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
