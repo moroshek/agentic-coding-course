@@ -23,6 +23,7 @@ This repository includes everything you need to master agentic coding:
 ### What's NOT In This Repository
 
 - **The Main Build (Obsidian AI Agent)** - this has its own [dedicated repository here](https://github.com/dynamous-community/obsidian-ai-agent).
+- **The Remote Coding Agent** - this has its own [dedicated repository here](https://github.com/dynamous-community/remote-coding-agent).
 
 ### Course Structure
 
@@ -69,30 +70,30 @@ The course is organized into four release blocks:
 
 ### Release Block 3: Advanced Topics + Beyond the Terminal
 
-**Module 8 - MCP Servers**
+**Module 8 - Agentic Coding in GitHub**
+- Automating your entire development workflow (the whole PIV loop) through GitHub
+- AI-powered code review, issue handling, and feature development
+- CI/CD strategies with AI coding assistants
+
+**Module 9 - Dynamous Remote Agentic Coding System**
+- Building AI coding workflows you can trigger from anywhere
+- Integrating with different apps (Telegram, GitHub, Slack, etc.) and coding assistants
+- Using your phone to kick off development workflows
+
+**Module 10 - MCP Servers and Skills**
 - Integrating Model Context Protocol servers into your workflows
 - Extending your AI coding assistant's capabilities
-- Connecting to external tools and data sources
+- Connecting to external tools and leveraging skills
 
-**Module 9 - Subagents**
+**Module 11 - Subagents**
 - Decomposing complex research/validation tasks with specialized subagents
 - Coordinating multiple AI agents in your workflow
-- Building agent systems that handle entire features autonomously
+- Considerations for subagents for implementation
 
-**Module 10 - Parallel Agentic Coding**
+**Module 12 - Parallel Agentic Coding**
 - Running multiple AI coding workflows simultaneously
 - Coordinating parallel development streams
 - Strategies for managing complexity at scale
-
-**Module 11 - Remote Agentic Coding**
-- Building AI coding workflows you can trigger from anywhere
-- Integrating with productivity apps (Asana, Linear, Notion, Obsidian)
-- Using your phone to kick off development workflows
-
-**Module 12 - Agentic Coding in GitHub**
-- Automating your entire development workflow through GitHub
-- AI-powered code review, testing, and deployment
-- CI/CD strategies with AI coding assistants
 
 ### Release Block 4: Opinionated Tools & Frameworks
 
