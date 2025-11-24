@@ -1,2 +1,5 @@
 .agents/context
 node_modules
+.env
+.venv
+venv
