@@ -545,5 +545,5 @@ Next: Hands-on exercise building your command library with these patterns."
 
 In the exercise, you'll:
 
-- build a priming commands using the ai_coding_course/module_3_global_rules/02_exercise_create_your_claudemd/results/how-to-add-tools.md file from the previous module.
+- build a priming commands using the ai_coding_course/module_3_global_rules/02_exercise_create_your_claudemd/results/adding_tools_guide.md file from the previous module.
 - 2 Build a output format for our planning command we used in the ai_coding_course/module_2_plan_implement_validate/01_planning_two_layers/planning_prompts.md prompt 5

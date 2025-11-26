@@ -24,7 +24,7 @@ You'll build two commands demonstrating the core patterns from Video 2:
 Before starting:
 - [ ] Completed Videos 0-2 of Module 4
 - [ ] Completed Module 3 (Global Rules) exercises
-- [ ] Have the `how-to-add-tools.md` file from Module 3
+- [ ] Have the `adding_tools_guide.md` file from Module 3
 - [ ] Understand Input → Process → Output framework
 - [ ] Understand the three output patterns
 

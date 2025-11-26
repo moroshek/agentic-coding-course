@@ -83,7 +83,7 @@ Build a consolidated `obsidian_manage_note` tool that handles all note modificat
 - `.agents/docs/mvp-tool-designs.md` (lines 173-354)
   - Specific section: `obsidian_manage_note` specification
   - Why: Complete tool design with all operations and parameters
-- `.agents/docs/how-to-add-tools.md` (lines 1-831)
+- `.agents/docs/adding_tools_guide.md` (lines 1-831)
   - Specific section: Agent-optimized docstrings, type-safe arguments, logging, error handling
   - Why: Critical patterns for tool implementation
 - `CLAUDE.md` (lines 1-end)
@@ -596,7 +596,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   )
   from app.shared.vault.vault_exceptions import VaultError
   ```
-- **GOTCHA**: CRITICAL - Write comprehensive agent-optimized docstring following .agents/docs/how-to-add-tools.md:89-156 template. Include "Use this when", "Do NOT use", Performance Notes, and realistic Examples. Log with "agent.tool.execution_started/completed/failed". Return error_response dict as JSON for failures.
+- **GOTCHA**: CRITICAL - Write comprehensive agent-optimized docstring following .agents/docs/adding_tools_guide.md:89-156 template. Include "Use this when", "Do NOT use", Performance Notes, and realistic Examples. Log with "agent.tool.execution_started/completed/failed". Return error_response dict as JSON for failures.
 - **VALIDATE**: `uv run mypy app/features/obsidian_manage_note/obsidian_manage_note_tool.py && uv run pyright app/features/obsidian_manage_note/obsidian_manage_note_tool.py`
 
 ### UPDATE app/core/agents/tool_registry.py

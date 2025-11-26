@@ -77,7 +77,7 @@ Create a consolidated `obsidian_manage_folder` tool that handles all folder life
 - `.agents/docs/mvp-tool-designs.md` (lines 357-527)
   - Specific section: obsidian_manage_folder specification
   - Why: Complete tool specification including operations, parameters, and design rationale
-- `.agents/docs/how-to-add-tools.md` (lines 1-831)
+- `.agents/docs/adding_tools_guide.md` (lines 1-831)
   - Specific section: Agent-optimized docstrings and tool patterns
   - Why: Required patterns for tool docstrings, Pydantic models, logging, and error handling
 - `CLAUDE.md` (lines 1-220+)
@@ -524,7 +524,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   from app.shared.vault.vault_exceptions import VaultError
   ```
 - **GOTCHA**:
-  - Write complete agent-optimized docstring following `.agents/docs/how-to-add-tools.md:47-156`
+  - Write complete agent-optimized docstring following `.agents/docs/adding_tools_guide.md:47-156`
   - Include: "Use this when", "Do NOT use this for", parameter guidance, performance notes, examples
   - Reference specification from `.agents/docs/mvp-tool-designs.md:357-527`
   - Return `result.model_dump_json(exclude_none=True)`
@@ -769,7 +769,7 @@ uv run uvicorn app.main:app --reload --port 8123
 - [x] Integration tests cover all operations and edge cases
 - [x] Code follows project conventions and patterns (VSA, type safety, logging)
 - [x] No regressions in existing functionality (all 34 tests still pass)
-- [x] Agent-optimized docstring meets all requirements from how-to-add-tools.md
+- [x] Agent-optimized docstring meets all requirements from adding_tools_guide.md
 - [x] Tool registered in tool_registry.py and appears in agent.tools
 - [x] Performance meets requirements (<200ms for typical operations)
 - [x] Security: Path validation prevents directory traversal attacks
@@ -866,7 +866,7 @@ uv run uvicorn app.main:app --reload --port 8123
 
 - Clear specification from mvp-tool-designs.md
 - Established patterns from existing tools (query_vault, manage_note)
-- Comprehensive documentation (how-to-add-tools.md, CLAUDE.md)
+- Comprehensive documentation (adding_tools_guide.md, CLAUDE.md)
 - Type-safe design with Pydantic models
 - Well-defined error handling patterns
 
