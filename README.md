@@ -2,6 +2,14 @@
 
 This repository contains all materials for the [Agentic Coding course](https://community.dynamous.ai) - teaching you how to build reliable and repeatable systems for getting incredible results with AI coding assistants. This course takes you from experimenting with AI coding tools to building the workflows that let you ship production-ready software faster than ever before.
 
+### Course Visual Guide
+
+A comprehensive diagram outlining the entire course structure, the PIV Loop workflow, system evolution principles, and how to start building your AI coding layer for both new and existing codebases:
+
+- **[Excal-Course-Guide.png](Excal-Course-Guide.png)** - View directly in GitHub
+- **[Excal-Course-Guide.excalidraw](Excal-Course-Guide.excalidraw)** - Open at [excalidraw.com](https://excalidraw.com)
+- **[Excal-Course-Guide.zip](Excal-Course-Guide.zip)** - Import with the Obsidian Excalidraw plugin
+
 ### The System Gap
 
 Right now, 90% of developers use AI coding assistants, but most fumble through without a real system. Only about 5% have mastered a systematic approach that produces consistent, reliable results.
